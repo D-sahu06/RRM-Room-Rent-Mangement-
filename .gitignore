@@ -51,3 +51,13 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+# MongoDB database files
+data/db/
+
+# Environment files
+.env
+.env.local
+
+# Logs
+*.log
