@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Next.js build & cache (frontend)
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/next-env.d.ts
+frontend/*.tsbuildinfo
+
+# Backend build output
+backend/dist/
+backend/build/
+backend/*.tsbuildinfo
+
+# Private / user-uploaded files (tenant IDs, agreements, receipts, screenshots)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Local MongoDB data
+data/
+
+# Temporary / scratch files
+scratch/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Coverage & testing
+coverage/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

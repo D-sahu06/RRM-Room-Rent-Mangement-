@@ -16,12 +16,9 @@ export const PropertyOverviewSection: React.FC<PropertyOverviewSectionProps> = (
   const propertyName = property?.name || 'Sahu Home';
   const ownerName = property?.ownerDisplayName || 'Dewansh Sahu';
   const ownerContact = property?.ownerContact || '+91 7869135957';
-  const locality = property?.address?.locality || 'Kushwah Shree Nagar';
-  const city = property?.address?.city || 'Indore';
-  const state = property?.address?.state || 'Madhya Pradesh';
   const fullAddress = property?.address
-    ? `${property.address.building ? property.address.building + ', ' : ''}${locality}, ${city}, ${state} - ${property.address.pinCode || '452001'}`
-    : 'Sahu Home, 285/3, Kushwah Shree Nagar, Indore (M.P) - 452001';
+    ? `${property.address.building}, ${property.address.locality}, ${property.address.city}, ${property.address.state} - ${property.address.pinCode}`
+    : 'Sahu Home, Kushwah Shree Nagar, Indore (M.P) - 452001';
 
   const galleryImages = [
      'https://tse2.mm.bing.net/th/id/OIP.6NLV16bzAw5tAwKdmk8JmgHaE8?r=0&pid=Api&h=220&P=0',
@@ -42,7 +39,7 @@ export const PropertyOverviewSection: React.FC<PropertyOverviewSectionProps> = (
             About {propertyName}
           </h2>
           <p className="text-sm sm:text-base text-slate-600">
-            Strategically located in {locality}, {city}—a safe, clean, and highly accessible residential sector.
+            Strategically located in Indore —a safe, green, and highly accessible residential sector.
           </p>
         </div>
 
@@ -75,12 +72,12 @@ export const PropertyOverviewSection: React.FC<PropertyOverviewSectionProps> = (
               </div>
 
               <h3 className="text-2xl font-bold text-navy-800 mb-3">
-                Comfortable Living in {locality}, {city}
+                Comfortable Living in Indore Prime Locality
               </h3>
 
               <p className="text-sm text-slate-600 leading-relaxed mb-6">
                 {property?.description ||
-                  `Sahu Home is an independent 2-story residential property situated in ${locality}, ${city}. The premises offer 7 comfortable, well-ventilated rooms with dedicated digital submeters (₹9/unit), 24/7 water supply, clean bathrooms, and parking in a secure, quiet environment.`}
+                  'Sahu Home is an independent 2-story residential property situated in Kushwah Shree Nagar, Indore. The premises offer well-ventilated single, double, and shared rooms with dedicated digital submeters, 24/7 water supply, and two-wheeler parking in a secure, quiet environment.'}
               </p>
 
               <div className="space-y-4 pt-4 border-t border-slate-100 text-xs sm:text-sm">
@@ -173,6 +170,7 @@ export const PropertyOverviewSection: React.FC<PropertyOverviewSectionProps> = (
             <div>
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Civil Lines Raipur Chhattisgarh')}`}
+                //  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Civil Lines Raipur Chhattisgarh')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl text-xs font-bold bg-white text-navy-800 hover:bg-slate-100 shadow-md transition-colors"

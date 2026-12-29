@@ -24,13 +24,15 @@ interface Property3DViewerProps {
   selectedRoom: RoomData | null;
   onSelectRoom: (room: RoomData | null) => void;
   onOpenEnquiry: (room: RoomData) => void;
+  heightClassName?: string;
 }
 
 export const Property3DViewer: React.FC<Property3DViewerProps> = ({
   rooms,
   selectedRoom,
   onSelectRoom,
-  onOpenEnquiry
+  onOpenEnquiry,
+  heightClassName = 'h-[520px] sm:h-[580px] lg:h-[620px]'
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const [hoveredRoom, setHoveredRoom] = useState<RoomData | null>(null);
@@ -540,7 +542,7 @@ export const Property3DViewer: React.FC<Property3DViewerProps> = ({
   };
 
   return (
-    <div className="relative w-full h-[520px] sm:h-[580px] lg:h-[620px] bg-gradient-to-b from-slate-50/80 via-white to-slate-50/80 rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden select-none">
+    <div id="property-3d-viewer" className={`relative w-full ${heightClassName} bg-gradient-to-b from-slate-50/80 via-white to-slate-50/80 rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden select-none`}>
       {/* 3D WebGL Canvas Container */}
       {webGLSupported ? (
         <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />

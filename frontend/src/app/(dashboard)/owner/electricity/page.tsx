@@ -154,7 +154,7 @@ export default function OwnerElectricityPage() {
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition-all"
         >
           <Plus className="w-4 h-4" />
-          <span>{isHindi ? '+ नई मीटर रीडिंग दर्ज करें' : '+ Record New Meter Reading'}</span>
+          <span>{isHindi ? '+ नई मीटर रीडिंग दर्ज करें' : 'Record New Meter Reading'}</span>
         </button>
       </div>
 

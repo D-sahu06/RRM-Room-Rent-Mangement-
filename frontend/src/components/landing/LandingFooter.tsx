@@ -27,7 +27,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ property, onOpenEn
           <span className="text-xs font-semibold uppercase tracking-widest text-blue-400 bg-navy-700/80 px-3.5 py-1.5 rounded-full border border-navy-600 inline-block mb-4">
             Visit In Person
           </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-4">
             Looking for a Room at {propertyName}?
           </h2>
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-8 font-normal leading-relaxed">
@@ -60,7 +60,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ property, onOpenEn
             <div className="md:col-span-2">
               <Logo variant="dark" size="md" href="#home" />
               <p className="mt-4 text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
-                A peaceful, secure residential rental home located in Kushwah Shree Nagar, Indore. Offering comfortable single, double, and small rooms with transparent submeter electricity (₹9/unit) and essential living facilities.
+                A peaceful, secure residential rental home located in Indore. Offering comfortable single, double, and shared rooms with transparent submeter electricity and essential living amenities.
               </p>
               <div className="flex items-center gap-2 mt-4 text-xs text-slate-500">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />

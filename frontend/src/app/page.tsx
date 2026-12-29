@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import api from '../lib/api';
 import { LandingNavbar } from '../components/landing/LandingNavbar';
 import { HeroSection } from '../components/landing/HeroSection';
@@ -47,6 +48,7 @@ const defaultRooms = [
 ];
 
 export default function LandingPage() {
+  const router = useRouter();
   const [property, setProperty] = useState<any>(defaultProperty);
   const [rooms, setRooms] = useState<any[]>(defaultRooms);
   const [selectedRoom, setSelectedRoom] = useState<any | null>(null);
@@ -78,6 +80,11 @@ export default function LandingPage() {
     setIsEnquiryModalOpen(true);
   };
 
+  const handleViewIn3D = (room: any) => {
+    const roomNum = String(room?.roomNumber || '').replace(/^Room\s*/i, '').trim();
+    router.push(roomNum ? `/virtual-tour?room=${encodeURIComponent(roomNum)}` : '/virtual-tour');
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col antialiased selection:bg-blue-600 selection:text-white">
       {/* Sticky Residential Navigation */}
@@ -96,7 +103,7 @@ export default function LandingPage() {
         {/* Room Gallery & Availability */}
         <RoomListingSection
           rooms={rooms}
-          onSelectRoom={setSelectedRoom}
+          onSelectRoom={handleViewIn3D}
           onOpenEnquiry={handleOpenEnquiry}
         />
 
