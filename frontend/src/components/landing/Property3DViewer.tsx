@@ -32,7 +32,7 @@ export const Property3DViewer: React.FC<Property3DViewerProps> = ({
   selectedRoom,
   onSelectRoom,
   onOpenEnquiry,
-  heightClassName = 'h-[520px] sm:h-[580px] lg:h-[620px]'
+  heightClassName = 'h-[380px] sm:h-[520px] lg:h-[620px]'
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const [hoveredRoom, setHoveredRoom] = useState<RoomData | null>(null);
@@ -562,19 +562,19 @@ export const Property3DViewer: React.FC<Property3DViewerProps> = ({
       )}
 
       {/* Top Floating Controls Overlay */}
-      <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none z-10">
+      <div className="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none z-10">
         {/* Property Badge */}
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-sm pointer-events-auto">
+        <div className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-sm pointer-events-auto">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-xs font-bold text-navy-800">Sahu Home</span>
+          <span className="text-[11px] sm:text-xs font-bold text-navy-800">Sahu Home</span>
           <span className="text-[11px] text-slate-400 font-medium hidden sm:inline">• Virtual 3D Tour</span>
         </div>
 
         {/* Floor Filter Tabs */}
-        <div className="flex items-center gap-1 p-1 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-sm pointer-events-auto">
+        <div className="flex items-center gap-0.5 sm:gap-1 p-1 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-sm pointer-events-auto">
           <button
             onClick={() => setActiveFloorFilter('all')}
-            className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all ${
+            className={`px-2 sm:px-3 py-1 rounded-xl text-[10px] sm:text-xs font-semibold transition-all ${
               activeFloorFilter === 'all'
                 ? 'bg-navy-800 text-white shadow-sm'
                 : 'text-slate-600 hover:text-navy-800'
@@ -584,7 +584,7 @@ export const Property3DViewer: React.FC<Property3DViewerProps> = ({
           </button>
           <button
             onClick={() => setActiveFloorFilter('1')}
-            className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all ${
+            className={`px-2 sm:px-3 py-1 rounded-xl text-[10px] sm:text-xs font-semibold transition-all ${
               activeFloorFilter === '1'
                 ? 'bg-navy-800 text-white shadow-sm'
                 : 'text-slate-600 hover:text-navy-800'
@@ -594,7 +594,7 @@ export const Property3DViewer: React.FC<Property3DViewerProps> = ({
           </button>
           <button
             onClick={() => setActiveFloorFilter('2')}
-            className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all ${
+            className={`px-2 sm:px-3 py-1 rounded-xl text-[10px] sm:text-xs font-semibold transition-all ${
               activeFloorFilter === '2'
                 ? 'bg-navy-800 text-white shadow-sm'
                 : 'text-slate-600 hover:text-navy-800'
@@ -606,7 +606,7 @@ export const Property3DViewer: React.FC<Property3DViewerProps> = ({
       </div>
 
       {/* Bottom Floating Interactive Help & Rotation Controls */}
-      <div className="absolute bottom-4 left-4 flex items-center gap-2 pointer-events-auto z-10">
+      <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 flex items-center gap-1.5 sm:gap-2 pointer-events-auto z-10">
         <button
           onClick={() => setIsRotating(!isRotating)}
           className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 shadow-sm backdrop-blur-md transition-colors ${
@@ -658,7 +658,7 @@ export const Property3DViewer: React.FC<Property3DViewerProps> = ({
 
       {/* Floating Room Hover Pill */}
       {hoveredRoom && !selectedRoom && (
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 px-4 py-2 bg-navy-900/90 text-white rounded-2xl backdrop-blur-md shadow-lg border border-navy-700 text-xs flex items-center gap-2 pointer-events-none animate-in fade-in duration-150 z-20">
+        <div className="hidden sm:flex absolute top-16 left-1/2 -translate-x-1/2 px-4 py-2 bg-navy-900/90 text-white rounded-2xl backdrop-blur-md shadow-lg border border-navy-700 text-xs items-center gap-2 pointer-events-none animate-in fade-in duration-150 z-20 whitespace-nowrap">
           <KeyRound className="w-3.5 h-3.5 text-blue-400" />
           <span className="font-bold">Room {hoveredRoom.roomNumber}</span>
           <span className="text-slate-300">• {hoveredRoom.roomType}</span>
@@ -678,7 +678,7 @@ export const Property3DViewer: React.FC<Property3DViewerProps> = ({
 
       {/* Selected Room Floating Information Panel (Section 4 Compliance) */}
       {selectedRoom && (
-        <div className="absolute top-16 right-4 sm:right-6 w-80 sm:w-88 bg-white/95 backdrop-blur-xl rounded-3xl p-5 shadow-2xl border border-slate-200 z-30 animate-in fade-in slide-in-from-right-4 duration-200">
+        <div className="absolute left-3 right-3 bottom-14 sm:left-auto sm:bottom-auto sm:top-16 sm:right-6 sm:w-80 max-h-[65%] overflow-y-auto bg-white/95 backdrop-blur-xl rounded-3xl p-4 sm:p-5 shadow-2xl border border-slate-200 z-30 animate-in fade-in slide-in-from-right-4 duration-200">
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
             <div className="flex items-center gap-2">

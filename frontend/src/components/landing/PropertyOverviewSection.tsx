@@ -28,7 +28,7 @@ export const PropertyOverviewSection: React.FC<PropertyOverviewSectionProps> = (
   ];
 
   return (
-    <section id="location" className="py-24 bg-slate-50/70 border-t border-slate-200/80">
+    <section id="location" className="py-16 sm:py-24 bg-slate-50/70 border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
@@ -62,7 +62,7 @@ export const PropertyOverviewSection: React.FC<PropertyOverviewSectionProps> = (
         {/* Info & Map Split Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Details Card (7 cols) */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-8 border border-slate-200/90 shadow-sm flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-navy-800 text-white">
@@ -134,7 +134,7 @@ export const PropertyOverviewSection: React.FC<PropertyOverviewSectionProps> = (
           </div>
 
           {/* Right Map Preview Card (5 cols) */}
-          <div className="lg:col-span-5 bg-navy-800 text-white rounded-3xl p-8 shadow-md flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-5 bg-navy-800 text-white rounded-3xl p-5 sm:p-8 shadow-md flex flex-col justify-between relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
             <div>

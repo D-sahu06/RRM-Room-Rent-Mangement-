@@ -60,45 +60,45 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onOpenMobile }) => {
   };
 
   return (
-    <header className="sticky top-0 z-20 bg-white border-b border-slate-200/80 px-4 sm:px-6 lg:px-8 py-3.5 shadow-sm">
-      <div className="flex items-center justify-between">
+    <header className="sticky top-0 z-20 bg-white border-b border-slate-200/80 px-3 sm:px-6 lg:px-8 py-3 sm:py-3.5 shadow-sm">
+      <div className="flex items-center justify-between gap-2 min-w-0">
         {/* Left: Mobile hamburger & Active Property indicator */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             onClick={onOpenMobile}
-            className="lg:hidden p-2 rounded-xl text-slate-600 hover:text-navy-800 hover:bg-slate-100 transition-colors"
+            className="lg:hidden p-2 rounded-xl text-slate-600 hover:text-navy-800 hover:bg-slate-100 transition-colors flex-shrink-0"
             aria-label="Open sidebar menu"
           >
             <Menu className="w-5 h-5" />
           </button>
 
           {/* Active Property Badge */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
             <Home className="w-4 h-4 text-blue-600 flex-shrink-0" />
-            <span className="text-xs font-bold text-navy-800">
+            <span className="text-xs font-bold text-navy-800 truncate max-w-[110px] sm:max-w-none">
               {user?.tenantData?.propertyId?.name || (user?.role === 'superadmin' ? (isHindi ? 'सुपर एडमिन' : 'Super Admin') : 'Gourav Home')}
             </span>
-            <span className="text-[11px] text-slate-400 hidden sm:inline">
+            <span className="text-[11px] text-slate-400 hidden md:inline truncate">
               • {user?.tenantData?.propertyId?.address?.locality || 'Kushwah Nagar, Indore'}
             </span>
           </div>
         </div>
 
         {/* Right: Language Selector, Notifications & User Menu */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
           {/* Language Selector Dropdown */}
           <div className="relative" ref={langDropdownRef}>
             <button
               onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-navy-900 transition-all text-xs font-semibold shadow-sm active:scale-95"
+              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-navy-900 transition-all text-xs font-semibold shadow-sm active:scale-95"
               title={isHindi ? 'भाषा बदलें (Change Language)' : 'Change Language (भाषा बदलें)'}
             >
               <Languages className="w-4 h-4 text-blue-600 flex-shrink-0" />
-              <span className="font-bold text-[11px] sm:text-xs">
+              <span className="hidden sm:inline font-bold text-xs">
                 {language === 'hi' ? '🇮🇳 हिन्दी' : '🇬🇧 English'}
               </span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
+                className={`w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400 transition-transform duration-200 ${
                   langDropdownOpen ? 'rotate-180' : ''
                 }`}
               />
@@ -185,10 +185,10 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onOpenMobile }) => {
             ) : null}
           </Link>
 
-          <div className="h-5 w-px bg-slate-200 mx-1" />
+          <div className="hidden sm:block h-5 w-px bg-slate-200 mx-1" />
 
           {/* User Profile Pill */}
-          <div className="flex items-center gap-2 pl-1">
+          <div className="flex items-center gap-1.5 sm:gap-2 pl-0.5 sm:pl-1">
             <div className="w-8 h-8 rounded-xl bg-navy-800 text-white flex items-center justify-center font-bold text-xs shadow-sm">
               {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
             </div>

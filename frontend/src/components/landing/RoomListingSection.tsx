@@ -110,7 +110,7 @@ export const RoomListingSection: React.FC<RoomListingSectionProps> = ({
     return (
       <div
         key={`${keyPrefix}-${room.roomNumber}`}
-        className="w-[320px] sm:w-[360px] md:w-[380px] shrink-0 bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-200 transition-all duration-300 overflow-hidden flex flex-col justify-between group"
+        className="w-[82vw] max-w-[320px] sm:w-[360px] md:w-[380px] shrink-0 bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-200 transition-all duration-300 overflow-hidden flex flex-col justify-between group"
       >
         <div>
           {/* Room Image Container */}
@@ -263,10 +263,10 @@ export const RoomListingSection: React.FC<RoomListingSectionProps> = ({
   };
 
   return (
-    <section id="rooms" className="py-24 bg-white border-t border-slate-200/80 overflow-hidden">
+    <section id="rooms" className="py-16 sm:py-24 bg-white border-t border-slate-200/80 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
               Accommodation Overview
@@ -280,7 +280,7 @@ export const RoomListingSection: React.FC<RoomListingSectionProps> = ({
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-1.5 p-1 bg-slate-100/90 rounded-2xl border border-slate-200/80 self-start md:self-auto">
+          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100/90 rounded-2xl border border-slate-200/80 self-start md:self-auto max-w-full">
             <button
               onClick={() => setFilter('all')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${

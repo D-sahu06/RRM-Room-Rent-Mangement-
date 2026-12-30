@@ -67,7 +67,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ rooms, onOpenEnq
   ];
 
   return (
-    <section id="pricing" className="py-24 bg-white border-t border-slate-200/80">
+    <section id="pricing" className="py-16 sm:py-24 bg-white border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
@@ -94,7 +94,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ rooms, onOpenEnq
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className={`relative bg-white rounded-3xl p-8 border flex flex-col justify-between transition-all duration-300 ${
+                className={`relative bg-white rounded-3xl p-5 sm:p-8 border flex flex-col justify-between transition-all duration-300 ${
                   tier.popular
                     ? 'border-blue-600 shadow-xl shadow-blue-500/10 ring-2 ring-blue-600/10'
                     : 'border-slate-200/90 shadow-sm hover:shadow-lg'

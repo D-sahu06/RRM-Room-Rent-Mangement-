@@ -21,7 +21,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ property, onOpenEn
   return (
     <>
       {/* Call To Action Banner: Schedule an in-person physical inspection */}
-      <section id="contact" className="py-20 bg-navy-800 text-white relative overflow-hidden">
+      <section id="contact" className="py-14 sm:py-20 bg-navy-800 text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 via-transparent to-transparent pointer-events-none" />
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <span className="text-xs font-semibold uppercase tracking-widest text-blue-400 bg-navy-700/80 px-3.5 py-1.5 rounded-full border border-navy-600 inline-block mb-4">
@@ -36,14 +36,14 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ property, onOpenEn
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               onClick={onOpenEnquiry}
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 shadow-lg hover:shadow-blue-500/25 transition-all duration-200"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 shadow-lg hover:shadow-blue-500/25 transition-all duration-200"
             >
               <span>Enquire Now / Request Visit</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <a
               href={`tel:${ownerContact.replace(/\s+/g, '')}`}
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-xs font-bold bg-navy-700 text-slate-200 hover:bg-navy-600 border border-navy-600 transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl text-xs font-bold bg-navy-700 text-slate-200 hover:bg-navy-600 border border-navy-600 transition-colors"
             >
               <Phone className="w-4 h-4 text-emerald-400" />
               <span>Call Landlord: {ownerContact}</span>
